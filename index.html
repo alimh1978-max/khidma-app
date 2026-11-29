@@ -121,42 +121,6 @@
             </div>
         </section>
 
-        <!-- الأقسام السريعة -->
-        <section>
-            <div class="flex justify-between items-center mb-3">
-                <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400">أو اختر قسماً سريعاً</h2>
-            </div>
-            <div class="grid grid-cols-4 gap-3 text-center">
-                <button onclick="selectQuickService('كهرباء')" class="category-btn flex flex-col items-center group" data-cat="كهرباء">
-                    <div class="w-16 h-16 rounded-full bg-sky-400 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    </div>
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-2">كهرباء</span>
-                </button>
-
-                <button onclick="selectQuickService('سباكة')" class="category-btn flex flex-col items-center group" data-cat="سباكة">
-                    <div class="w-16 h-16 rounded-full bg-amber-300 text-slate-800 flex items-center justify-center shadow-md group-hover:scale-105 transition">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    </div>
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-2">سباكة</span>
-                </button>
-
-                <button onclick="selectQuickService('حدادة')" class="category-btn flex flex-col items-center group" data-cat="حدادة">
-                    <div class="w-16 h-16 rounded-full bg-emerald-400 text-slate-800 flex items-center justify-center shadow-md group-hover:scale-105 transition">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                    </div>
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-2">حدادة</span>
-                </button>
-
-                <button onclick="selectQuickService('تكييف')" class="category-btn flex flex-col items-center group" data-cat="تكييف">
-                    <div class="w-16 h-16 rounded-full bg-rose-400 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m0-18l-4 4m4-4l4 4m-4 14l-4-4m4 4l4-4M3 12h18M3 12l4-4m-4 4l4 4m14-4l-4-4m4 4l-4 4"></path></svg>
-                    </div>
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-2">تكييف</span>
-                </button>
-            </div>
-        </section>
-
         <!-- قسم النتائج (لا يعرض الفنيين إلا بعد بدء البحث) -->
         <section id="results-section" class="space-y-3">
             <div id="results-header" class="hidden flex justify-between items-center">
@@ -381,7 +345,7 @@
             <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-700 pb-3">
                 <div>
                     <span class="text-[11px] font-bold text-fuchsia-500">تقييم أداء الفني</span>
-                    <h3 id="modal-tech-title" class="text-base font-extrabold text-slate-900 dark:text-white">أحمد محمد الزليتني</h3>
+                    <h3 id="modal-tech-title" class="text-base font-extrabold text-slate-900 dark:text-white">اسم الفني</h3>
                 </div>
                 <button onclick="closeRatingModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300">✕</button>
             </div>
@@ -448,13 +412,7 @@
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
-        const defaultTechnicians = [
-            { id: 1, fullName: "أحمد محمد الزليتني", specialty: "كهرباء", services: ["صيانة أعطال", "تمديد أسلاك", "لوحات توزيع"], keywords: ["كهربائي", "قاطع", "انارة", "فيش"], city: "مصراتة", area: "وسط المدينة", phone: "0912345671", pinCode: "1234", isAvailable: true, rating: 4.9, initial: "أ", color: "bg-sky-100 text-sky-700" },
-            { id: 2, fullName: "سالم علي المحجوب", specialty: "سباكة", services: ["تسريب مياه", "تركيب مضخات", "خزانات وسخانات"], keywords: ["سباك", "مواسير", "ميه", "حمام", "مطبخ"], city: "مصراتة", area: "الرويسات", phone: "0923456782", pinCode: "1234", isAvailable: true, rating: 4.8, initial: "س", color: "bg-amber-100 text-amber-700" },
-            { id: 3, fullName: "محمود إبراهيم الشارف", specialty: "تكييف", services: ["تعبئة فريون", "غسيل وصيانة", "تركيب مكيفات"], keywords: ["مكيف", "سبليت", "تبريد"], city: "مصراتة", area: "القرضابية", phone: "0914567893", pinCode: "1234", isAvailable: true, rating: 5.0, initial: "م", color: "bg-rose-100 text-rose-700" },
-            { id: 4, fullName: "طارق حسين أبو شنب", specialty: "حدادة", services: ["أبواب وبوابات", "لحام وصيانة", "حماية نوافذ"], keywords: ["حداد", "حديد", "باب", "شباك"], city: "مصراتة", area: "زريق", phone: "0945678904", pinCode: "1234", isAvailable: true, rating: 4.7, initial: "ط", color: "bg-emerald-100 text-emerald-700" },
-            { id: 5, fullName: "يوسف عبد السلام الفيتوري", specialty: "خدمات إنترنت", services: ["تمديد كوابل وشبكات", "ضبط راوتر وتقوية", "تركيب كاميرات"], keywords: ["انترنت", "نت", "شبكة", "شبكات", "واي فاي", "wifi", "راوتر", "كابل", "كاميرا"], city: "مصراتة", area: "وسط المدينة", phone: "0915566778", pinCode: "1234", isAvailable: true, rating: 4.9, initial: "ي", color: "bg-indigo-100 text-indigo-700" }
-        ];
+        const defaultTechnicians = [];
 
         const avatarColors = [
             "bg-sky-100 text-sky-700",
@@ -544,7 +502,7 @@
                     .select("*")
                     .order("created_at", { ascending: false });
 
-                if (!error && Array.isArray(data) && data.length > 0) {
+                if (!error && Array.isArray(data)) {
                     technicians = data.map((row, idx) => mapCloudTechnician(row, idx));
                 }
             } catch (e) {
@@ -554,7 +512,6 @@
             renderSearchStepsAndResults();
         }
 
-        // استعادة جلسة الفني والعميل عند إعادة فتح التطبيق
         function restoreSavedSessions() {
             try {
                 const savedTechRaw = localStorage.getItem(STORAGE_TECH_KEY);
@@ -630,7 +587,6 @@
             showToast(nextState ? "تم تغيير حالتك إلى: متاح للعمل" : "تم تغيير حالتك إلى: مشغول حالياً");
         }
 
-        // البحث بالاسم مباشرة أو المتدرج (الخدمة -> المدينة -> المنطقة)
         function renderSearchStepsAndResults() {
             const firstQuery = normalizeText(document.getElementById("service-input").value);
             const cityQuery = normalizeText(document.getElementById("city-input").value);
@@ -644,37 +600,24 @@
             const listEl = document.getElementById("technicians-list");
             const countEl = document.getElementById("results-count");
 
-            // التحقق هل المدخل يطابق اسم فني مباشرة
             const isDirectNameSearch = Boolean(firstQuery) && technicians.some(tech =>
                 normalizeText(tech.fullName).includes(firstQuery)
             );
 
-            // إظهار خطوة المدينة بعد إدخال البحث
             cityBox.classList.toggle("hidden", !firstQuery);
-            // إظهار خطوة المنطقة بعد إدخال المدينة
             areaBox.classList.toggle("hidden", !firstQuery || !cityQuery);
             resetBtn.classList.toggle("hidden", !firstQuery && !cityQuery && !areaQuery);
 
-            // تمييز القسم السريع إن طابق
-            document.querySelectorAll(".category-btn").forEach(btn => {
-                const cat = normalizeText(btn.getAttribute("data-cat"));
-                const isSelected = firstQuery && cat === firstQuery;
-                btn.classList.toggle("opacity-100", isSelected || !firstQuery);
-                btn.classList.toggle("opacity-55", Boolean(firstQuery) && !isSelected);
-            });
-
-            // إبقاء الصفحة الرئيسية هادئة قبل بدء البحث
             if (!firstQuery) {
                 resultsHeader.classList.add("hidden");
                 listEl.innerHTML = `
                     <div class="bg-white/70 dark:bg-slate-800/50 rounded-2xl p-5 text-center border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
-                        اكتب اسم الفني للوصول إليه مباشرة، أو اكتب الخدمة / اختر قسماً سريعاً ثم حدد المدينة.
+                        اكتب اسم الفني للوصول إليه مباشرة، أو اكتب الخدمة المطلوبة ثم حدد المدينة.
                     </div>
                 `;
                 return;
             }
 
-            // تصفية النتائج سواء كانت بالاسم أو بالخدمة + المدينة + المنطقة الاختيارية
             const filtered = technicians.filter(tech => {
                 const matchesNameOrService = [
                     tech.fullName,
@@ -755,17 +698,6 @@
             `).join("");
         }
 
-        function selectQuickService(serviceName) {
-            const serviceInput = document.getElementById("service-input");
-            if (normalizeText(serviceInput.value) === normalizeText(serviceName)) {
-                resetFilters();
-                return;
-            }
-            serviceInput.value = serviceName;
-            renderSearchStepsAndResults();
-            document.getElementById("city-input").focus();
-        }
-
         function resetFilters() {
             document.getElementById("service-input").value = "";
             document.getElementById("city-input").value = "";
@@ -777,7 +709,6 @@
         document.getElementById("city-input").addEventListener("input", renderSearchStepsAndResults);
         document.getElementById("area-input").addEventListener("input", renderSearchStepsAndResults);
 
-        // الوضع الليلي والنهاري
         const themeToggle = document.getElementById("theme-toggle");
         const sunIcon = document.getElementById("sun-icon");
         const moonIcon = document.getElementById("moon-icon");
@@ -794,7 +725,6 @@
         });
         syncThemeIcons();
 
-        // بوابة الفنيين (دخول أو تسجيل)
         function openTechPortalModal() {
             document.getElementById("tech-portal-modal").classList.remove("hidden");
         }
@@ -836,7 +766,6 @@
             showToast("تم تسجيل الخروج من حساب الفني");
         }
 
-        // حساب العميل
         function openCustomerLoginModal() {
             document.getElementById("customer-login-modal").classList.remove("hidden");
         }
@@ -878,7 +807,6 @@
             showToast("تم تسجيل الخروج");
         }
 
-        // تسجيل فني والكاميرا + منع التكرار المطابق
         function openTechRegisterModal() {
             if (activeTechnician) {
                 document.getElementById("reg-fullname").value = activeTechnician.fullName || "";
@@ -956,7 +884,6 @@
                 return;
             }
 
-            // منع التسجيل المكرر بنفس المواصفات بالضبط
             const exactDuplicate = technicians.some(t =>
                 t.phone === phone &&
                 normalizeText(t.specialty) === normalizeText(specialty) &&
@@ -1028,7 +955,6 @@
             showToast("تم تسجيل حسابك وحفظه بنجاح!");
         }
 
-        // الشروط والخصوصية
         function openLegalModal() {
             document.getElementById("legal-modal").classList.remove("hidden");
         }
@@ -1036,7 +962,6 @@
             document.getElementById("legal-modal").classList.add("hidden");
         }
 
-        // تقييم الفني
         function openRatingModal(techId, techName) {
             selectedTechnicianId = techId;
             document.getElementById("modal-tech-title").textContent = techName;
