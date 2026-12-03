@@ -71,6 +71,11 @@
                 </div>
             </div>
 
+            <!-- تنبيه تلقائي عند إبلاغ 3 عملاء مختلفين خلال أسبوع بأن الرقم مغلق أو لا يرد -->
+            <div id="tech-dead-number-alert" class="hidden bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 rounded-xl p-2.5 text-[11px] text-amber-800 dark:text-amber-200 font-semibold leading-relaxed">
+                تنبيه: أبلغ 3 عملاء مختلفين خلال هذا الأسبوع أن رقمك مغلق أو لا يرد، لذلك تم خفض ترتيبك مؤقتاً إلى أسفل القائمة. حدّث حالتك أو رقمك الآن لتحسين ظهورك.
+            </div>
+
             <button id="availability-toggle-btn" onclick="toggleTechnicianAvailability()" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs text-white flex items-center justify-between shadow-sm transition bg-emerald-500 hover:bg-emerald-600">
                 <span id="availability-status-text">متاح للعمل الآن (اضغط للتغيير إلى مشغول)</span>
                 <span id="availability-dot" class="w-3 h-3 rounded-full bg-white animate-pulse"></span>
@@ -151,6 +156,49 @@
             <span class="text-[11px] mt-1 font-medium">الخصوصية</span>
         </button>
     </nav>
+
+    <!-- نافذة تفاصيل الفني والتعليقات الداخلية (تفتح عند الضغط على بطاقة الفني) -->
+    <div id="tech-details-modal" onclick="if(event.target === this) closeTechDetailsModal()" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-40 hidden flex items-end sm:items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 dark:border-slate-700 space-y-4 max-h-[88vh] overflow-y-auto">
+            <div class="flex justify-between items-start gap-3 border-b border-slate-100 dark:border-slate-700 pb-3">
+                <div class="flex items-center gap-3">
+                    <div id="details-tech-avatar" class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 font-extrabold text-base flex items-center justify-center shrink-0">ف</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h3 id="details-tech-name" class="text-base font-extrabold text-slate-900 dark:text-white">اسم الفني</h3>
+                            <span id="details-tech-status" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold"></span>
+                        </div>
+                        <p id="details-tech-specialty" class="text-xs font-bold text-sky-600 dark:text-sky-400"></p>
+                        <p id="details-tech-location" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+                    </div>
+                </div>
+                <button onclick="closeTechDetailsModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300 shrink-0">✕</button>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-900/70 rounded-2xl p-3 border border-slate-200/70 dark:border-slate-700/70">
+                <div>
+                    <span class="text-[10px] text-slate-400 block">متوسط التقييم</span>
+                    <span id="details-tech-rating" class="text-sm font-extrabold text-amber-500">★ 5.0</span>
+                </div>
+                <div class="text-left">
+                    <span class="text-[10px] text-slate-400 block">عدد التقييمات</span>
+                    <span id="details-tech-reviews-count" class="text-xs font-bold text-slate-700 dark:text-slate-200">0 تقييم</span>
+                </div>
+            </div>
+
+            <div id="details-tech-services" class="flex flex-wrap gap-1.5"></div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-extrabold text-slate-800 dark:text-white">تعليقات وآراء العملاء</h4>
+                    <button id="details-rate-btn" type="button" class="px-3 py-1.5 rounded-xl bg-fuchsia-500 hover:bg-fuchsia-600 text-white text-xs font-bold transition">
+                        تقييم الفني
+                    </button>
+                </div>
+                <div id="details-tech-comments" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- نافذة بوابة الفني (تسجيل الدخول لحساب سابق أو إنشاء حساب جديد) -->
     <div id="tech-portal-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-40 hidden flex items-end sm:items-center justify-center p-4">
@@ -329,7 +377,7 @@
                 <p><strong class="text-slate-900 dark:text-white">1. طبيعة المنصة (وسيط):</strong> يعمل تطبيق "خدمة" كمنصة وساطة ودليل يربط طالبي الخدمات بالفنيين ومقدمي الخدمات؛ ولا يُعد طرفاً مباشراً في تنفيذ العمل أو الاتفاق المالي النهائي بين العميل والفني.</p>
                 <p><strong class="text-slate-900 dark:text-white">2. الموافقة عند التسجيل:</strong> يجب على كل من العميل والفني الموافقة على هذه الشروط وسياسة الخصوصية قبل إتمام التسجيل واستخدام المنصة.</p>
                 <p><strong class="text-slate-900 dark:text-white">3. التحقق والبيانات والصورة الحية:</strong> تُطلب البيانات الشخصية ورقم الهاتف والصورة الحية عبر الكاميرا للتحقق من هوية مقدم الخدمة ومنع انتحال الحسابات أو تكرار التسجيل بنفس التخصص والمواصفات.</p>
-                <p><strong class="text-slate-900 dark:text-white">4. نظام التقييم:</strong> يعتمد التطبيق على تقييم أداء الفني عبر أربعة معايير واضحة (سرعة الأداء، المواعيد، جودة العمل، السعر) لضمان الشفافية وجودة الخدمة.</p>
+                <p><strong class="text-slate-900 dark:text-white">4. نظام التقييم والفرز:</strong> يعتمد التطبيق على ترتيب موزون يراعي عدد التقييمات، ويشترط التفاعل عبر الاتصال أو واتساب قبل التقييم، ويفرز الأرقام المغلقة تلقائياً عند تكرار البلاغات خلال أسبوع.</p>
             </div>
 
             <button onclick="closeLegalModal()" class="w-full bg-slate-900 dark:bg-sky-500 text-white font-bold py-2.5 rounded-xl mt-2">
@@ -346,6 +394,7 @@
                 <div>
                     <span class="text-[11px] font-bold text-fuchsia-500">تقييم أداء الفني</span>
                     <h3 id="modal-tech-title" class="text-base font-extrabold text-slate-900 dark:text-white">اسم الفني</h3>
+                    <p id="rating-mode-hint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"></p>
                 </div>
                 <button onclick="closeRatingModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300">✕</button>
             </div>
@@ -395,6 +444,14 @@
                     </select>
                 </div>
 
+                <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label for="rate-comment" class="text-xs font-bold">تعليقك على الفني (اختياري)</label>
+                        <span class="text-[10px] text-slate-400">حتى 240 حرف</span>
+                    </div>
+                    <textarea id="rate-comment" rows="2" maxlength="240" placeholder="اكتب ملاحظتك باختصار عن الالتزام أو جودة العمل..." class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-xs text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-400"></textarea>
+                </div>
+
                 <button onclick="submitTechRating()" class="w-full bg-fuchsia-500 hover:bg-fuchsia-600 text-white font-bold py-3 rounded-2xl shadow-md transition text-sm">
                     اعتماد تقييم الفني
                 </button>
@@ -417,20 +474,211 @@
         const avatarColors = [
             "bg-sky-100 text-sky-700",
             "bg-amber-100 text-amber-700",
-            "bg-rose-100 text-rose-700",
             "bg-emerald-100 text-emerald-700",
+            "bg-fuchsia-100 text-fuchsia-700",
             "bg-indigo-100 text-indigo-700"
         ];
 
         const STORAGE_TECH_KEY = "khidma_active_technician";
         const STORAGE_CUST_KEY = "khidma_active_customer";
+        const STORAGE_DEVICE_KEY = "khidma_device_id";
+        const STORAGE_CONTACTED_KEY = "khidma_contacted_techs";
+        const STORAGE_REVIEWS_KEY = "khidma_reviews_cache";
+        const STORAGE_DEAD_REPORTS_KEY = "khidma_dead_number_reports";
+        const STORAGE_RATED_DEVICES_KEY = "khidma_rated_devices";
+
+        const BAYESIAN_PRIOR_SCORE = 3.5;
+        const BAYESIAN_PRIOR_WEIGHT = 5;
+        const DEAD_NUMBER_THRESHOLD = 3;
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
         let technicians = [...defaultTechnicians];
+        let reviewsCache = [];
+        let deadNumberReports = [];
         let activeTechnician = null;
         let activeCustomer = null;
         let selectedTechnicianId = null;
+        let openedDetailsTechId = null;
         let cameraStream = null;
         let capturedSelfieData = null;
+
+        function getOrCreateDeviceId() {
+            try {
+                let id = localStorage.getItem(STORAGE_DEVICE_KEY);
+                if (!id) {
+                    id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+                    localStorage.setItem(STORAGE_DEVICE_KEY, id);
+                }
+                return id;
+            } catch (e) {
+                return "dev_session_fallback";
+            }
+        }
+
+        const CURRENT_DEVICE_ID = getOrCreateDeviceId();
+
+        function readJsonStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeJsonStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                // تجاهل أخطاء التخزين المحلي
+            }
+        }
+
+        function normalizePhone(phone) {
+            let digits = String(phone || "").replace(/\D/g, "");
+            if (digits.startsWith("00")) digits = digits.slice(2);
+            if (digits.startsWith("218")) digits = "0" + digits.slice(3);
+            return digits;
+        }
+
+        function getReviewerIdentityKey() {
+            if (activeCustomer && activeCustomer.phone) {
+                return "phone_" + normalizePhone(activeCustomer.phone);
+            }
+            return "device_" + CURRENT_DEVICE_ID;
+        }
+
+        function getContactedTechIds() {
+            const map = readJsonStorage(STORAGE_CONTACTED_KEY, {});
+            return Array.isArray(map[CURRENT_DEVICE_ID]) ? map[CURRENT_DEVICE_ID].map(String) : [];
+        }
+
+        function recordTechContact(techId) {
+            const map = readJsonStorage(STORAGE_CONTACTED_KEY, {});
+            const current = new Set((map[CURRENT_DEVICE_ID] || []).map(String));
+            current.add(String(techId));
+            map[CURRENT_DEVICE_ID] = Array.from(current);
+            writeJsonStorage(STORAGE_CONTACTED_KEY, map);
+            renderSearchStepsAndResults();
+            if (openedDetailsTechId && String(openedDetailsTechId) === String(techId)) {
+                renderTechDetailsModal(techId);
+            }
+        }
+
+        function hasContactedTechnician(techId) {
+            return getContactedTechIds().includes(String(techId));
+        }
+
+        function getRecentDeadReportsForTech(techId) {
+            const cutoff = Date.now() - SEVEN_DAYS_MS;
+            return deadNumberReports.filter(r =>
+                String(r.technician_id) === String(techId) &&
+                new Date(r.created_at || 0).getTime() >= cutoff
+            );
+        }
+
+        function getUniqueRecentReportersCount(techId) {
+            const recent = getRecentDeadReportsForTech(techId);
+            const uniqueReporters = new Set(
+                recent.map(r => r.reporter_key || r.customer_phone || r.device_id || r.id)
+            );
+            return uniqueReporters.size;
+        }
+
+        function getTechnicianComments(techId) {
+            return reviewsCache
+                .filter(r => String(r.technician_id) === String(techId) && String(r.comment || "").trim().length > 0)
+                .slice(-10)
+                .reverse();
+        }
+
+        function computeTechnicianMetrics(tech) {
+            const techReviews = reviewsCache.filter(r => String(r.technician_id) === String(tech.id));
+            const reviewCount = techReviews.length;
+            const rawRating = reviewCount > 0
+                ? Number((techReviews.reduce((sum, r) => sum + Number(r.average_score || r.rating || 5), 0) / reviewCount).toFixed(2))
+                : Number(tech.rating || 5);
+
+            const weightedScore = Number((
+                ((rawRating * reviewCount) + (BAYESIAN_PRIOR_SCORE * BAYESIAN_PRIOR_WEIGHT)) /
+                (reviewCount + BAYESIAN_PRIOR_WEIGHT)
+            ).toFixed(2));
+
+            const recentDeadCount = getUniqueRecentReportersCount(tech.id);
+            const isDeadFlagged = recentDeadCount >= DEAD_NUMBER_THRESHOLD || Boolean(tech.deadNumberFlagged);
+
+            return {
+                rawRating: rawRating.toFixed(1),
+                reviewCount,
+                weightedScore,
+                recentDeadCount,
+                isDeadFlagged
+            };
+        }
+
+        function renderTechDetailsModal(techId) {
+            const tech = technicians.find(t => String(t.id) === String(techId));
+            if (!tech) return;
+
+            const metrics = computeTechnicianMetrics(tech);
+            const comments = getTechnicianComments(tech.id);
+            const contacted = hasContactedTechnician(tech.id);
+
+            const avatarEl = document.getElementById("details-tech-avatar");
+            avatarEl.className = `w-12 h-12 rounded-2xl ${tech.color} font-extrabold text-base flex items-center justify-center shrink-0`;
+            avatarEl.textContent = tech.initial || "ف";
+
+            document.getElementById("details-tech-name").textContent = tech.fullName;
+            document.getElementById("details-tech-specialty").textContent = tech.specialty;
+            document.getElementById("details-tech-location").textContent = `${tech.city}${tech.area ? " - " + tech.area : ""}`;
+
+            const statusEl = document.getElementById("details-tech-status");
+            if (tech.isAvailable) {
+                statusEl.className = "px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold";
+                statusEl.textContent = "● متاح";
+            } else {
+                statusEl.className = "px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold";
+                statusEl.textContent = "● مشغول";
+            }
+
+            document.getElementById("details-tech-rating").textContent = `★ ${metrics.rawRating}`;
+            document.getElementById("details-tech-reviews-count").textContent = `${metrics.reviewCount} تقييم`;
+
+            const servicesEl = document.getElementById("details-tech-services");
+            servicesEl.innerHTML = (tech.services && tech.services.length > 0)
+                ? tech.services.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${escapeHtml(s)}</span>`).join("")
+                : "";
+
+            const rateBtn = document.getElementById("details-rate-btn");
+            rateBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${contacted ? "bg-fuchsia-500 hover:bg-fuchsia-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-400"}`;
+            rateBtn.onclick = () => openRatingModal(tech.id, tech.fullName);
+
+            const commentsEl = document.getElementById("details-tech-comments");
+            if (comments.length === 0) {
+                commentsEl.innerHTML = `<p class="text-xs text-slate-400 bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3 text-center">لا توجد تعليقات مكتوبة لهذا الفني بعد.</p>`;
+            } else {
+                commentsEl.innerHTML = comments.map(c => `
+                    <div class="bg-slate-50 dark:bg-slate-900/70 rounded-xl p-3 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+                        <div class="flex items-center justify-between text-[10px] text-slate-400">
+                            <span>${escapeHtml(c.reviewer_name || "عميل")}</span>
+                            <span class="font-bold text-amber-500">★ ${Number(c.average_score || 5).toFixed(1)}</span>
+                        </div>
+                        <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(c.comment)}</p>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function openTechDetailsModal(techId) {
+            openedDetailsTechId = techId;
+            renderTechDetailsModal(techId);
+            document.getElementById("tech-details-modal").classList.remove("hidden");
+        }
+
+        function closeTechDetailsModal() {
+            openedDetailsTechId = null;
+            document.getElementById("tech-details-modal").classList.add("hidden");
+        }
 
         function showToast(message) {
             const toast = document.getElementById("toast");
@@ -485,13 +733,46 @@
                 pinCode: row.pin_code || "1234",
                 isAvailable: row.is_available !== false,
                 rating: Number(row.rating || 5).toFixed(1),
+                deadNumberFlagged: Boolean(row.dead_number_flagged),
                 initial: name.trim().charAt(0) || "ف",
                 color: avatarColors[index % avatarColors.length]
             };
         }
 
+        async function loadReviewsAndReportsFromSupabase() {
+            reviewsCache = readJsonStorage(STORAGE_REVIEWS_KEY, []);
+            deadNumberReports = readJsonStorage(STORAGE_DEAD_REPORTS_KEY, []);
+
+            if (!supabaseClient) return;
+
+            try {
+                const { data: revData, error: revErr } = await supabaseClient
+                    .from("technician_reviews")
+                    .select("*");
+                if (!revErr && Array.isArray(revData) && revData.length > 0) {
+                    reviewsCache = revData;
+                    writeJsonStorage(STORAGE_REVIEWS_KEY, reviewsCache);
+                }
+            } catch (e) {
+                // استخدام الكاش المحلي عند تعذر الوصول
+            }
+
+            try {
+                const { data: repData, error: repErr } = await supabaseClient
+                    .from("dead_number_reports")
+                    .select("*");
+                if (!repErr && Array.isArray(repData) && repData.length > 0) {
+                    deadNumberReports = repData;
+                    writeJsonStorage(STORAGE_DEAD_REPORTS_KEY, deadNumberReports);
+                }
+            } catch (e) {
+                // استخدام الكاش المحلي إذا لم يكن الجدول منشأً بعد
+            }
+        }
+
         async function loadTechniciansFromSupabase() {
             if (!supabaseClient) {
+                await loadReviewsAndReportsFromSupabase();
                 restoreSavedSessions();
                 renderSearchStepsAndResults();
                 return;
@@ -508,6 +789,8 @@
             } catch (e) {
                 // الاحتفاظ بالقائمة الحالية عند تعذر الاتصال
             }
+
+            await loadReviewsAndReportsFromSupabase();
             restoreSavedSessions();
             renderSearchStepsAndResults();
         }
@@ -540,9 +823,11 @@
         function updateTechnicianBannerUI() {
             const banner = document.getElementById("tech-session-banner");
             const headerLabel = document.getElementById("tech-btn-label");
+            const alertBox = document.getElementById("tech-dead-number-alert");
 
             if (!activeTechnician) {
                 banner.classList.add("hidden");
+                alertBox.classList.add("hidden");
                 headerLabel.textContent = "حساب فني";
                 return;
             }
@@ -551,6 +836,9 @@
             headerLabel.textContent = activeTechnician.fullName.split(" ")[0];
             document.getElementById("active-tech-name").textContent = activeTechnician.fullName;
             document.getElementById("active-tech-meta").textContent = `${activeTechnician.specialty} • ${activeTechnician.city}${activeTechnician.area ? " - " + activeTechnician.area : ""}`;
+
+            const metrics = computeTechnicianMetrics(activeTechnician);
+            alertBox.classList.toggle("hidden", !metrics.isDeadFlagged);
 
             const btn = document.getElementById("availability-toggle-btn");
             const statusText = document.getElementById("availability-status-text");
@@ -587,6 +875,76 @@
             showToast(nextState ? "تم تغيير حالتك إلى: متاح للعمل" : "تم تغيير حالتك إلى: مشغول حالياً");
         }
 
+        async function reportDeadNumber(techId, techName) {
+            const tech = technicians.find(t => String(t.id) === String(techId));
+            if (!tech) return;
+
+            if (activeCustomer && normalizePhone(activeCustomer.phone) === normalizePhone(tech.phone)) {
+                showToast("لا يمكنك الإبلاغ عن رقمك الخاص");
+                return;
+            }
+
+            const reporterKey = getReviewerIdentityKey();
+            const cutoff = Date.now() - SEVEN_DAYS_MS;
+
+            const alreadyReportedThisWeek = deadNumberReports.some(r =>
+                String(r.technician_id) === String(techId) &&
+                (r.reporter_key === reporterKey || (activeCustomer && normalizePhone(r.customer_phone) === normalizePhone(activeCustomer.phone))) &&
+                new Date(r.created_at || 0).getTime() >= cutoff
+            );
+
+            if (alreadyReportedThisWeek) {
+                showToast("تم تسجيل بلاغك على هذا الرقم مسبقاً خلال هذا الأسبوع");
+                return;
+            }
+
+            const newReport = {
+                id: "rep_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                technician_id: techId,
+                reporter_key: reporterKey,
+                customer_phone: activeCustomer ? activeCustomer.phone : null,
+                device_id: CURRENT_DEVICE_ID,
+                created_at: new Date().toISOString()
+            };
+
+            deadNumberReports.push(newReport);
+            writeJsonStorage(STORAGE_DEAD_REPORTS_KEY, deadNumberReports);
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from("dead_number_reports").insert([{
+                        technician_id: techId,
+                        reporter_key: reporterKey,
+                        customer_phone: activeCustomer ? activeCustomer.phone : null,
+                        created_at: newReport.created_at
+                    }]);
+                } catch (e) {
+                    // الإبقاء على التسجيل المحلي إذا لم يُنشأ الجدول بعد في Supabase
+                }
+            }
+
+            const recentCount = getUniqueRecentReportersCount(techId);
+            if (recentCount >= DEAD_NUMBER_THRESHOLD) {
+                tech.deadNumberFlagged = true;
+                if (supabaseClient) {
+                    try {
+                        await supabaseClient
+                            .from("technicians")
+                            .update({ dead_number_flagged: true })
+                            .eq("id", techId);
+                    } catch (e) {
+                        // تجاهل إذا لم يكن العمود مضافاً بعد
+                    }
+                }
+                showToast(`تم خفض ترتيب ${techName} تلقائياً بعد 3 بلاغات خلال أسبوع`);
+            } else {
+                showToast(`تم تسجيل بلاغك (${recentCount}/${DEAD_NUMBER_THRESHOLD}) لهذا الأسبوع`);
+            }
+
+            updateTechnicianBannerUI();
+            renderSearchStepsAndResults();
+        }
+
         function renderSearchStepsAndResults() {
             const firstQuery = normalizeText(document.getElementById("service-input").value);
             const cityQuery = normalizeText(document.getElementById("city-input").value);
@@ -618,19 +976,33 @@
                 return;
             }
 
-            const filtered = technicians.filter(tech => {
-                const matchesNameOrService = [
-                    tech.fullName,
-                    tech.specialty,
-                    ...(tech.services || []),
-                    ...(tech.keywords || [])
-                ].join(" ").toLowerCase().includes(firstQuery);
+            const filtered = technicians
+                .filter(tech => {
+                    const matchesNameOrService = [
+                        tech.fullName,
+                        tech.specialty,
+                        ...(tech.services || []),
+                        ...(tech.keywords || [])
+                    ].join(" ").toLowerCase().includes(firstQuery);
 
-                const matchesCity = !cityQuery || normalizeText(tech.city).includes(cityQuery);
-                const matchesArea = !areaQuery || normalizeText(tech.area).includes(areaQuery);
+                    const matchesCity = !cityQuery || normalizeText(tech.city).includes(cityQuery);
+                    const matchesArea = !areaQuery || normalizeText(tech.area).includes(areaQuery);
 
-                return matchesNameOrService && matchesCity && matchesArea;
-            });
+                    return matchesNameOrService && matchesCity && matchesArea;
+                })
+                .map(tech => ({
+                    tech,
+                    metrics: computeTechnicianMetrics(tech)
+                }))
+                .sort((a, b) => {
+                    if (a.metrics.isDeadFlagged !== b.metrics.isDeadFlagged) {
+                        return a.metrics.isDeadFlagged ? 1 : -1;
+                    }
+                    if (b.metrics.weightedScore !== a.metrics.weightedScore) {
+                        return b.metrics.weightedScore - a.metrics.weightedScore;
+                    }
+                    return b.metrics.reviewCount - a.metrics.reviewCount;
+                });
 
             resultsHeader.classList.remove("hidden");
             resultsTitle.textContent = isDirectNameSearch && !cityQuery
@@ -647,8 +1019,10 @@
                 return;
             }
 
-            listEl.innerHTML = filtered.map(tech => `
-                <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+            listEl.innerHTML = filtered.map(({ tech, metrics }) => {
+                const contacted = hasContactedTechnician(tech.id);
+                return `
+                <div onclick="openTechDetailsModal('${escapeJs(String(tech.id))}')" class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 shadow-sm border ${metrics.isDeadFlagged ? "border-amber-300/80 dark:border-amber-700/70 opacity-90" : "border-slate-200/80 dark:border-slate-700/80"} space-y-3 cursor-pointer hover:border-sky-300 dark:hover:border-sky-600 transition">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center space-x-3 space-x-reverse">
                             <div class="w-11 h-11 rounded-2xl ${tech.color} font-extrabold text-base flex items-center justify-center shrink-0">
@@ -661,14 +1035,21 @@
                                         ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">● متاح</span>`
                                         : `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold">● مشغول</span>`
                                     }
+                                    ${metrics.isDeadFlagged
+                                        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold">رقم مُبلّغ عنه</span>`
+                                        : ""
+                                    }
                                 </div>
                                 <p class="text-xs font-bold text-sky-600 dark:text-sky-400">${escapeHtml(tech.specialty)}</p>
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(tech.city)}${tech.area ? " - " + escapeHtml(tech.area) : ""}</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 text-xs font-extrabold shrink-0">
-                            ★ ${escapeHtml(String(tech.rating))}
-                        </span>
+                        <div class="text-left shrink-0">
+                            <span class="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 text-xs font-extrabold inline-block">
+                                ★ ${escapeHtml(String(metrics.rawRating))}
+                            </span>
+                            <span class="block text-[10px] text-slate-400 mt-0.5">${metrics.reviewCount} تقييم</span>
+                        </div>
                     </div>
 
                     ${(tech.services && tech.services.length > 0) ? `
@@ -681,21 +1062,29 @@
                         </div>
                     ` : ""}
 
-                    <div class="flex items-center gap-2 pt-1">
-                        <a href="tel:${escapeHtml(tech.phone)}" class="flex-1 text-center py-2 px-2 rounded-xl ${tech.isAvailable ? "bg-sky-500 hover:bg-sky-600" : "bg-slate-400 hover:bg-slate-500"} text-white text-xs font-bold transition flex items-center justify-center gap-1">
+                    <div onclick="event.stopPropagation()" class="flex items-center gap-2 pt-1">
+                        <a href="tel:${escapeHtml(tech.phone)}" onclick="recordTechContact('${escapeJs(String(tech.id))}')" class="flex-1 text-center py-2 px-2 rounded-xl ${tech.isAvailable ? "bg-sky-500 hover:bg-sky-600" : "bg-slate-400 hover:bg-slate-500"} text-white text-xs font-bold transition flex items-center justify-center gap-1">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                             <span>اتصال</span>
                         </a>
-                        <a href="${formatWhatsAppUrl(tech.phone, tech.fullName, tech.specialty)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center justify-center gap-1">
+                        <a href="${formatWhatsAppUrl(tech.phone, tech.fullName, tech.specialty)}" onclick="recordTechContact('${escapeJs(String(tech.id))}')" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center justify-center gap-1">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                             <span>واتساب</span>
                         </a>
-                        <button onclick="openRatingModal(${tech.id}, '${escapeJs(tech.fullName)}')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition shrink-0">
+                        <button onclick="openRatingModal('${escapeJs(String(tech.id))}', '${escapeJs(tech.fullName)}')" title="${contacted ? "إضافة أو تعديل التقييم" : "اضغط على اتصال أو واتساب أولاً لتفعيل التقييم"}" class="px-3 py-2 rounded-xl ${contacted ? "bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-white" : "bg-slate-100/70 dark:bg-slate-800 text-slate-400"} text-xs font-bold transition shrink-0">
                             تقييم
                         </button>
                     </div>
+
+                    <div onclick="event.stopPropagation()" class="flex items-center justify-between pt-0.5 text-[11px]">
+                        <span class="text-slate-400">اضغط على البطاقة لعرض التعليقات</span>
+                        <button type="button" onclick="reportDeadNumber('${escapeJs(String(tech.id))}', '${escapeJs(tech.fullName)}')" class="text-rose-500 hover:text-rose-600 dark:text-rose-400 font-bold hover:underline">
+                            الرقم مغلق / لا يرد
+                        </button>
+                    </div>
                 </div>
-            `).join("");
+            `;
+            }).join("");
         }
 
         function resetFilters() {
@@ -942,6 +1331,7 @@
                     pinCode,
                     isAvailable: true,
                     rating: "5.0",
+                    deadNumberFlagged: false,
                     initial: fullName.charAt(0) || "ف",
                     color: avatarColors[0]
                 };
@@ -963,8 +1353,46 @@
         }
 
         function openRatingModal(techId, techName) {
+            const tech = technicians.find(t => String(t.id) === String(techId));
+            if (!tech) return;
+
+            if (activeCustomer && normalizePhone(activeCustomer.phone) === normalizePhone(tech.phone)) {
+                showToast("لا يمكنك تقييم حسابك الخاص");
+                return;
+            }
+
+            if (!hasContactedTechnician(techId)) {
+                showToast("يجب الضغط على زر اتصال أو واتساب أولاً قبل إضافة التقييم");
+                return;
+            }
+
             selectedTechnicianId = techId;
             document.getElementById("modal-tech-title").textContent = techName;
+
+            const reviewerKey = getReviewerIdentityKey();
+            const existingReview = reviewsCache.find(r =>
+                String(r.technician_id) === String(techId) &&
+                (r.reviewer_key === reviewerKey || (activeCustomer && normalizePhone(r.customer_phone) === normalizePhone(activeCustomer.phone)))
+            );
+
+            const hintEl = document.getElementById("rating-mode-hint");
+            const commentInput = document.getElementById("rate-comment");
+            if (existingReview) {
+                document.getElementById("rate-speed").value = String(existingReview.speed || 5);
+                document.getElementById("rate-punctuality").value = String(existingReview.punctuality || 5);
+                document.getElementById("rate-quality").value = String(existingReview.quality || 5);
+                document.getElementById("rate-price").value = String(existingReview.price || 5);
+                if (commentInput) commentInput.value = existingReview.comment || "";
+                hintEl.textContent = "لديك تقييم سابق لهذا الفني؛ الحفظ سيحدّث تقييمك وتعليقك الحالي فقط.";
+            } else {
+                document.getElementById("rate-speed").value = "5";
+                document.getElementById("rate-punctuality").value = "5";
+                document.getElementById("rate-quality").value = "5";
+                document.getElementById("rate-price").value = "5";
+                if (commentInput) commentInput.value = "";
+                hintEl.textContent = "تقييم واحد لكل عميل عند كل فني مع إمكانية تعديل التقييم والتعليق لاحقاً.";
+            }
+
             document.getElementById("rating-modal").classList.remove("hidden");
         }
 
@@ -975,37 +1403,121 @@
 
         async function submitTechRating() {
             if (!selectedTechnicianId) return;
+
+            const tech = technicians.find(t => String(t.id) === String(selectedTechnicianId));
+            if (tech && activeCustomer && normalizePhone(activeCustomer.phone) === normalizePhone(tech.phone)) {
+                showToast("لا يمكنك تقييم حسابك الخاص");
+                return;
+            }
+
+            if (!hasContactedTechnician(selectedTechnicianId)) {
+                showToast("يجب الضغط على زر اتصال أو واتساب أولاً قبل التقييم");
+                return;
+            }
+
             const speed = Number(document.getElementById("rate-speed").value);
             const punctuality = Number(document.getElementById("rate-punctuality").value);
             const quality = Number(document.getElementById("rate-quality").value);
             const price = Number(document.getElementById("rate-price").value);
+            const comment = (document.getElementById("rate-comment")?.value || "").trim();
             const avg = Number(((speed + punctuality + quality + price) / 4).toFixed(1));
 
-            if (supabaseClient) {
-                await supabaseClient.from("technician_reviews").insert([{
-                    technician_id: selectedTechnicianId,
-                    speed,
-                    punctuality,
-                    quality,
-                    price,
-                    average_score: avg
-                }]);
+            const reviewerKey = getReviewerIdentityKey();
+            const ratedDevicesMap = readJsonStorage(STORAGE_RATED_DEVICES_KEY, {});
+            const deviceRatedTechs = new Set((ratedDevicesMap[CURRENT_DEVICE_ID] || []).map(String));
 
-                await supabaseClient
-                    .from("technicians")
-                    .update({ rating: avg })
-                    .eq("id", selectedTechnicianId);
+            const existingIndex = reviewsCache.findIndex(r =>
+                String(r.technician_id) === String(selectedTechnicianId) &&
+                (r.reviewer_key === reviewerKey || (activeCustomer && normalizePhone(r.customer_phone) === normalizePhone(activeCustomer.phone)))
+            );
 
-                await loadTechniciansFromSupabase();
-            } else {
-                technicians = technicians.map(t =>
-                    t.id === selectedTechnicianId ? { ...t, rating: avg.toFixed(1) } : t
-                );
-                renderSearchStepsAndResults();
+            if (existingIndex === -1 && !activeCustomer && deviceRatedTechs.has(String(selectedTechnicianId))) {
+                showToast("تم تسجيل تقييم مسبق من هذا الجهاز لهذا الفني");
+                return;
             }
 
+            const reviewRecord = {
+                id: existingIndex !== -1 && reviewsCache[existingIndex].id ? reviewsCache[existingIndex].id : "rev_" + Date.now(),
+                db_id: existingIndex !== -1 ? reviewsCache[existingIndex].db_id : undefined,
+                technician_id: selectedTechnicianId,
+                reviewer_key: reviewerKey,
+                reviewer_name: activeCustomer ? activeCustomer.name : "عميل",
+                customer_phone: activeCustomer ? activeCustomer.phone : null,
+                device_id: CURRENT_DEVICE_ID,
+                speed,
+                punctuality,
+                quality,
+                price,
+                comment,
+                average_score: avg,
+                updated_at: new Date().toISOString()
+            };
+
+            if (existingIndex !== -1) {
+                reviewsCache[existingIndex] = reviewRecord;
+            } else {
+                reviewsCache.push(reviewRecord);
+                deviceRatedTechs.add(String(selectedTechnicianId));
+                ratedDevicesMap[CURRENT_DEVICE_ID] = Array.from(deviceRatedTechs);
+                writeJsonStorage(STORAGE_RATED_DEVICES_KEY, ratedDevicesMap);
+            }
+
+            writeJsonStorage(STORAGE_REVIEWS_KEY, reviewsCache);
+
+            const techReviews = reviewsCache.filter(r => String(r.technician_id) === String(selectedTechnicianId));
+            const newRawAvg = Number((
+                techReviews.reduce((sum, r) => sum + Number(r.average_score || avg), 0) / Math.max(techReviews.length, 1)
+            ).toFixed(1));
+
+            technicians = technicians.map(t =>
+                String(t.id) === String(selectedTechnicianId) ? { ...t, rating: newRawAvg.toFixed(1) } : t
+            );
+
+            if (supabaseClient) {
+                try {
+                    const cloudPayload = {
+                        technician_id: selectedTechnicianId,
+                        speed,
+                        punctuality,
+                        quality,
+                        price,
+                        comment,
+                        average_score: avg,
+                        reviewer_key: reviewerKey,
+                        customer_phone: activeCustomer ? activeCustomer.phone : null
+                    };
+
+                    if (existingIndex !== -1 && reviewsCache[existingIndex].db_id) {
+                        await supabaseClient
+                            .from("technician_reviews")
+                            .update(cloudPayload)
+                            .eq("id", reviewsCache[existingIndex].db_id);
+                    } else {
+                        const { data: insData } = await supabaseClient
+                            .from("technician_reviews")
+                            .insert([cloudPayload])
+                            .select();
+                        if (Array.isArray(insData) && insData[0] && insData[0].id) {
+                            reviewRecord.db_id = insData[0].id;
+                            writeJsonStorage(STORAGE_REVIEWS_KEY, reviewsCache);
+                        }
+                    }
+
+                    await supabaseClient
+                        .from("technicians")
+                        .update({ rating: newRawAvg })
+                        .eq("id", selectedTechnicianId);
+                } catch (e) {
+                    // الحفاظ على التحديث المحلي إذا لم تُضف الأعمدة الاختيارية بعد
+                }
+            }
+
+            renderSearchStepsAndResults();
+            if (openedDetailsTechId && String(openedDetailsTechId) === String(selectedTechnicianId)) {
+                renderTechDetailsModal(selectedTechnicianId);
+            }
             closeRatingModal();
-            showToast("تم اعتماد تقييم الفني بنجاح!");
+            showToast(existingIndex !== -1 ? "تم تحديث تقييمك وتعليقك بنجاح!" : "تم اعتماد تقييمك وتعليقك بنجاح!");
         }
 
         loadTechniciansFromSupabase();
