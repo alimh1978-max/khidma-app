@@ -1520,6 +1520,12 @@
             showToast(existingIndex !== -1 ? "تم تحديث تقييمك وتعليقك بنجاح!" : "تم اعتماد تقييمك وتعليقك بنجاح!");
         }
 
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
+        }
+
         loadTechniciansFromSupabase();
     </script>
 </body>
