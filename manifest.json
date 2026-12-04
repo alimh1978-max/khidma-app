@@ -1,32 +1,27 @@
 {
-  "name": "خدمة",
+  "name": "خدمة - دليل الفنيين والخدمات",
   "short_name": "خدمة",
-  "description": "منصة خدمة توفر عليك عناء البحث عن فنيين ومزودي خدمات موثقين في مدينتك",
+  "description": "منصة للبحث السريع عن الفنيين ومقدمي الخدمات في ليبيا والتواصل معهم مباشرة.",
   "lang": "ar",
   "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f8fafc",
   "theme_color": "#0ea5e9",
-  "start_url": "https://alimh1978-max.github.io/khidma-app/",
-  "scope": "https://alimh1978-max.github.io/khidma-app/",
   "icons": [
     {
-      "src": "https://alimh1978-max.github.io/khidma-app/icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://alimh1978-max.github.io/khidma-app/icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "https://alimh1978-max.github.io/khidma-app/icon.png",
+      "src": "icon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
