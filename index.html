@@ -170,6 +170,7 @@
                         </div>
                         <p id="details-tech-specialty" class="text-xs font-bold text-sky-600 dark:text-sky-400"></p>
                         <p id="details-tech-location" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+                        <div id="details-tech-workshop" class="mt-1 hidden"></div>
                     </div>
                 </div>
                 <button onclick="closeTechDetailsModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300 shrink-0">✕</button>
@@ -328,6 +329,11 @@
                 <div>
                     <label class="block font-bold mb-1">أبرز الخدمات المقدمة (افصل بفاصلة)</label>
                     <input id="reg-services" type="text" placeholder="تمديد أسلاك، صيانة أعطال، ضبط راوتر" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5">
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1">موقع الورشة أو رابط الخريطة (اختياري)</label>
+                    <input id="reg-workshop-location" type="text" placeholder="مثال: شارع طرابلس قرب محطة الوقود أو رابط Google Maps" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5">
                 </div>
 
                 <!-- التحقق الحي بالكاميرا -->
@@ -616,6 +622,16 @@
             };
         }
 
+        function renderWorkshopBadge(locationValue) {
+            const clean = String(locationValue || "").trim();
+            if (!clean) return "";
+            const isUrl = /^https?:\/\//i.test(clean);
+            if (isUrl) {
+                return `<a href="${escapeHtml(clean)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">📍 فتح موقع الورشة على الخريطة</a>`;
+            }
+            return `<p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">📍 الورشة: ${escapeHtml(clean)}</p>`;
+        }
+
         function renderTechDetailsModal(techId) {
             const tech = technicians.find(t => String(t.id) === String(techId));
             if (!tech) return;
@@ -631,6 +647,15 @@
             document.getElementById("details-tech-name").textContent = tech.fullName;
             document.getElementById("details-tech-specialty").textContent = tech.specialty;
             document.getElementById("details-tech-location").textContent = `${tech.city}${tech.area ? " - " + tech.area : ""}`;
+
+            const workshopEl = document.getElementById("details-tech-workshop");
+            if (tech.workshopLocation && tech.workshopLocation.trim()) {
+                workshopEl.classList.remove("hidden");
+                workshopEl.innerHTML = renderWorkshopBadge(tech.workshopLocation);
+            } else {
+                workshopEl.classList.add("hidden");
+                workshopEl.innerHTML = "";
+            }
 
             const statusEl = document.getElementById("details-tech-status");
             if (tech.isAvailable) {
@@ -729,6 +754,7 @@
                 keywords: Array.isArray(row.keywords) ? row.keywords : [],
                 city: row.city || "",
                 area: row.area || "",
+                workshopLocation: row.workshop_location || "",
                 phone: row.phone || "",
                 pinCode: row.pin_code || "1234",
                 isAvailable: row.is_available !== false,
@@ -981,6 +1007,7 @@
                     const matchesNameOrService = [
                         tech.fullName,
                         tech.specialty,
+                        tech.workshopLocation,
                         ...(tech.services || []),
                         ...(tech.keywords || [])
                     ].join(" ").toLowerCase().includes(firstQuery);
@@ -1042,6 +1069,7 @@
                                 </div>
                                 <p class="text-xs font-bold text-sky-600 dark:text-sky-400">${escapeHtml(tech.specialty)}</p>
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(tech.city)}${tech.area ? " - " + escapeHtml(tech.area) : ""}</p>
+                                ${renderWorkshopBadge(tech.workshopLocation)}
                             </div>
                         </div>
                         <div class="text-left shrink-0">
@@ -1203,6 +1231,7 @@
                 document.getElementById("reg-pin").value = activeTechnician.pinCode || "";
                 document.getElementById("reg-city").value = activeTechnician.city || "";
                 document.getElementById("reg-area").value = activeTechnician.area || "";
+                document.getElementById("reg-workshop-location").value = activeTechnician.workshopLocation || "";
             }
             document.getElementById("tech-register-modal").classList.remove("hidden");
         }
@@ -1262,6 +1291,7 @@
             const area = document.getElementById("reg-area").value.trim();
             const specialty = document.getElementById("reg-specialty").value.trim();
             const servicesRaw = document.getElementById("reg-services").value.trim();
+            const workshopLocation = document.getElementById("reg-workshop-location").value.trim();
             const agreed = document.getElementById("agree-terms").checked;
 
             if (!fullName || !phone || !pinCode || !city || !area || !specialty) {
@@ -1286,7 +1316,7 @@
             }
 
             const services = servicesRaw ? servicesRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
-            const keywords = [fullName, specialty, city, area, ...services];
+            const keywords = [fullName, specialty, city, area, workshopLocation, ...services].filter(Boolean);
 
             const payload = {
                 full_name: fullName,
@@ -1295,6 +1325,7 @@
                 specialty: specialty,
                 city: city,
                 area: area,
+                workshop_location: workshopLocation || null,
                 services: services,
                 keywords: keywords,
                 rating: 5.0,
@@ -1327,6 +1358,7 @@
                     keywords,
                     city,
                     area,
+                    workshopLocation,
                     phone,
                     pinCode,
                     isAvailable: true,
