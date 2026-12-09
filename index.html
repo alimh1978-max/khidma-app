@@ -71,7 +71,6 @@
                 </div>
             </div>
 
-            <!-- تنبيه تلقائي عند إبلاغ 3 عملاء مختلفين خلال أسبوع بأن الرقم مغلق أو لا يرد -->
             <div id="tech-dead-number-alert" class="hidden bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 rounded-xl p-2.5 text-[11px] text-amber-800 dark:text-amber-200 font-semibold leading-relaxed">
                 تنبيه: أبلغ 3 عملاء مختلفين خلال هذا الأسبوع أن رقمك مغلق أو لا يرد، لذلك تم خفض ترتيبك مؤقتاً إلى أسفل القائمة. حدّث حالتك أو رقمك الآن لتحسين ظهورك.
             </div>
@@ -108,14 +107,14 @@
                 </svg>
             </div>
 
-            <!-- الخطوة 2: المدينة (تظهر عند البحث بالخدمة أو لتصفية الاسم) -->
+            <!-- الخطوة 2: المدينة -->
             <div id="city-step-box" class="hidden transition-all duration-200">
                 <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">2. في أي مدينة؟</label>
                 <input type="text" id="city-input" placeholder="اكتب اسم المدينة (مثال: مصراتة، طرابلس، بنغازي...)"
                     class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl py-3 px-4 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 transition">
             </div>
 
-            <!-- الخطوة 3: المنطقة (تظهر بعد كتابة المدينة وتبقى اختيارية) -->
+            <!-- الخطوة 3: المنطقة -->
             <div id="area-step-box" class="hidden transition-all duration-200">
                 <div class="flex justify-between items-center mb-1">
                     <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400">3. المنطقة (اختياري)</label>
@@ -126,7 +125,7 @@
             </div>
         </section>
 
-        <!-- قسم النتائج (لا يعرض الفنيين إلا بعد بدء البحث) -->
+        <!-- قسم النتائج -->
         <section id="results-section" class="space-y-3">
             <div id="results-header" class="hidden flex justify-between items-center">
                 <h2 id="results-title" class="text-xs font-bold text-slate-500 dark:text-slate-400">نتائج البحث المطابقة</h2>
@@ -134,6 +133,16 @@
             </div>
             <div id="technicians-list" class="space-y-3"></div>
         </section>
+
+        <!-- زر الإبلاغ البسيط في الصفحة الرئيسية -->
+        <div class="pt-1 flex justify-center">
+            <button onclick="openGeneralReportModal()" class="w-full py-2.5 px-4 rounded-2xl bg-rose-50/90 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-2 transition shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                <span>إبلاغ عن مشكلة</span>
+            </button>
+        </div>
 
     </div>
 
@@ -157,7 +166,25 @@
         </button>
     </nav>
 
-    <!-- نافذة تفاصيل الفني والتعليقات الداخلية (تفتح عند الضغط على بطاقة الفني) -->
+    <!-- نافذة الإبلاغ (مربع كتابة واحد فقط) -->
+    <div id="general-report-modal" onclick="if(event.target === this) closeGeneralReportModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 dark:border-slate-700 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-700 pb-3">
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">إبلاغ عن مشكلة</h3>
+                <button onclick="closeGeneralReportModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300">✕</button>
+            </div>
+
+            <div>
+                <textarea id="report-details" rows="4" maxlength="500" placeholder="اكتب ما تريد الإبلاغ عنه هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+            </div>
+
+            <button onclick="submitGeneralReport()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-2xl shadow-md transition text-sm">
+                إرسال البلاغ
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل الفني وتفصيل التقييمات والتعليقات -->
     <div id="tech-details-modal" onclick="if(event.target === this) closeTechDetailsModal()" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-40 hidden flex items-end sm:items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 dark:border-slate-700 space-y-4 max-h-[88vh] overflow-y-auto">
             <div class="flex justify-between items-start gap-3 border-b border-slate-100 dark:border-slate-700 pb-3">
@@ -176,15 +203,21 @@
                 <button onclick="closeTechDetailsModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300 shrink-0">✕</button>
             </div>
 
-            <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-900/70 rounded-2xl p-3 border border-slate-200/70 dark:border-slate-700/70">
-                <div>
-                    <span class="text-[10px] text-slate-400 block">متوسط التقييم</span>
-                    <span id="details-tech-rating" class="text-sm font-extrabold text-amber-500">★ 5.0</span>
+            <!-- ملخص التقييم العام + تفصيل المعايير الأربعة -->
+            <div class="bg-slate-50 dark:bg-slate-900/70 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-700/60 pb-2.5">
+                    <div>
+                        <span class="text-[10px] text-slate-400 block">متوسط التقييم العام</span>
+                        <span id="details-tech-rating" class="text-base font-extrabold text-amber-500">★ 5.0</span>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] text-slate-400 block">إجمالي التقييمات</span>
+                        <span id="details-tech-reviews-count" class="text-xs font-bold text-slate-700 dark:text-slate-200">0 تقييم</span>
+                    </div>
                 </div>
-                <div class="text-left">
-                    <span class="text-[10px] text-slate-400 block">عدد التقييمات</span>
-                    <span id="details-tech-reviews-count" class="text-xs font-bold text-slate-700 dark:text-slate-200">0 تقييم</span>
-                </div>
+
+                <!-- تفصيل التقييم حسب اهتمام العميل -->
+                <div id="details-criteria-breakdown" class="grid grid-cols-2 gap-2.5 text-[11px]"></div>
             </div>
 
             <div id="details-tech-services" class="flex flex-wrap gap-1.5"></div>
@@ -201,7 +234,7 @@
         </div>
     </div>
 
-    <!-- نافذة بوابة الفني (تسجيل الدخول لحساب سابق أو إنشاء حساب جديد) -->
+    <!-- نافذة بوابة الفني -->
     <div id="tech-portal-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-40 hidden flex items-end sm:items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 dark:border-slate-700 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-700 pb-3">
@@ -601,9 +634,17 @@
         function computeTechnicianMetrics(tech) {
             const techReviews = reviewsCache.filter(r => String(r.technician_id) === String(tech.id));
             const reviewCount = techReviews.length;
+            const defaultScore = Number(tech.rating || 5);
+
+            const avgByField = (field) => {
+                if (reviewCount === 0) return defaultScore;
+                const total = techReviews.reduce((sum, r) => sum + Number(r[field] || r.average_score || r.rating || defaultScore), 0);
+                return Number((total / reviewCount).toFixed(1));
+            };
+
             const rawRating = reviewCount > 0
                 ? Number((techReviews.reduce((sum, r) => sum + Number(r.average_score || r.rating || 5), 0) / reviewCount).toFixed(2))
-                : Number(tech.rating || 5);
+                : defaultScore;
 
             const weightedScore = Number((
                 ((rawRating * reviewCount) + (BAYESIAN_PRIOR_SCORE * BAYESIAN_PRIOR_WEIGHT)) /
@@ -618,7 +659,13 @@
                 reviewCount,
                 weightedScore,
                 recentDeadCount,
-                isDeadFlagged
+                isDeadFlagged,
+                breakdown: {
+                    speed: avgByField("speed"),
+                    punctuality: avgByField("punctuality"),
+                    quality: avgByField("quality"),
+                    price: avgByField("price")
+                }
             };
         }
 
@@ -669,6 +716,28 @@
             document.getElementById("details-tech-rating").textContent = `★ ${metrics.rawRating}`;
             document.getElementById("details-tech-reviews-count").textContent = `${metrics.reviewCount} تقييم`;
 
+            const criteriaItems = [
+                { label: "سرعة الأداء", score: metrics.breakdown.speed, color: "bg-sky-500" },
+                { label: "الالتزام بالمواعيد", score: metrics.breakdown.punctuality, color: "bg-indigo-500" },
+                { label: "جودة العمل", score: metrics.breakdown.quality, color: "bg-emerald-500" },
+                { label: "مناسبة السعر", score: metrics.breakdown.price, color: "bg-amber-500" }
+            ];
+
+            document.getElementById("details-criteria-breakdown").innerHTML = criteriaItems.map(item => {
+                const pct = Math.min(100, Math.max(0, (Number(item.score) / 5) * 100));
+                return `
+                    <div class="bg-white dark:bg-slate-800/90 rounded-xl p-2 border border-slate-200/60 dark:border-slate-700/60 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-600 dark:text-slate-300">${item.label}</span>
+                            <span class="font-extrabold text-slate-900 dark:text-white">${Number(item.score).toFixed(1)}</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full ${item.color} rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
             const servicesEl = document.getElementById("details-tech-services");
             servicesEl.innerHTML = (tech.services && tech.services.length > 0)
                 ? tech.services.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${escapeHtml(s)}</span>`).join("")
@@ -682,15 +751,29 @@
             if (comments.length === 0) {
                 commentsEl.innerHTML = `<p class="text-xs text-slate-400 bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3 text-center">لا توجد تعليقات مكتوبة لهذا الفني بعد.</p>`;
             } else {
-                commentsEl.innerHTML = comments.map(c => `
-                    <div class="bg-slate-50 dark:bg-slate-900/70 rounded-xl p-3 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
-                        <div class="flex items-center justify-between text-[10px] text-slate-400">
-                            <span>${escapeHtml(c.reviewer_name || "عميل")}</span>
-                            <span class="font-bold text-amber-500">★ ${Number(c.average_score || 5).toFixed(1)}</span>
+                commentsEl.innerHTML = comments.map(c => {
+                    const miniTags = [
+                        c.speed ? `السرعة ${c.speed}/5` : "",
+                        c.punctuality ? `الموعد ${c.punctuality}/5` : "",
+                        c.quality ? `الجودة ${c.quality}/5` : "",
+                        c.price ? `السعر ${c.price}/5` : ""
+                    ].filter(Boolean);
+
+                    return `
+                        <div class="bg-slate-50 dark:bg-slate-900/70 rounded-xl p-3 border border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+                            <div class="flex items-center justify-between text-[10px] text-slate-400">
+                                <span class="font-bold text-slate-600 dark:text-slate-300">${escapeHtml(c.reviewer_name || "عميل")}</span>
+                                <span class="font-bold text-amber-500">★ ${Number(c.average_score || 5).toFixed(1)}</span>
+                            </div>
+                            ${miniTags.length > 0 ? `
+                                <div class="flex flex-wrap gap-1">
+                                    ${miniTags.map(tag => `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[10px] text-slate-500 dark:text-slate-300">${tag}</span>`).join("")}
+                                </div>
+                            ` : ""}
+                            <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(c.comment)}</p>
                         </div>
-                        <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(c.comment)}</p>
-                    </div>
-                `).join("");
+                    `;
+                }).join("");
             }
         }
 
@@ -703,6 +786,51 @@
         function closeTechDetailsModal() {
             openedDetailsTechId = null;
             document.getElementById("tech-details-modal").classList.add("hidden");
+        }
+
+        function openGeneralReportModal() {
+            document.getElementById("general-report-modal").classList.remove("hidden");
+        }
+
+        function closeGeneralReportModal() {
+            document.getElementById("general-report-modal").classList.add("hidden");
+        }
+
+        async function submitGeneralReport() {
+            const details = document.getElementById("report-details").value.trim();
+
+            if (!details) {
+                showToast("اكتب ما تريد الإبلاغ عنه أولاً");
+                return;
+            }
+
+            const payload = {
+                report_type: "general",
+                details: details,
+                reporter_phone: activeCustomer ? activeCustomer.phone : null,
+                device_id: CURRENT_DEVICE_ID
+            };
+
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient
+                        .from("app_reports")
+                        .insert([payload]);
+
+                    if (error) {
+                        console.error(error);
+                        showToast("تعذر إرسال البلاغ حالياً");
+                        return;
+                    }
+                } catch (e) {
+                    showToast("حدث خطأ أثناء إرسال البلاغ");
+                    return;
+                }
+            }
+
+            document.getElementById("report-details").value = "";
+            closeGeneralReportModal();
+            showToast("تم إرسال بلاغك بنجاح");
         }
 
         function showToast(message) {
@@ -1105,7 +1233,7 @@
                     </div>
 
                     <div onclick="event.stopPropagation()" class="flex items-center justify-between pt-0.5 text-[11px]">
-                        <span class="text-slate-400">اضغط على البطاقة لعرض التعليقات</span>
+                        <span class="text-slate-400">اضغط على البطاقة لعرض تفاصيل التقييم والتعليقات</span>
                         <button type="button" onclick="reportDeadNumber('${escapeJs(String(tech.id))}', '${escapeJs(tech.fullName)}')" class="text-rose-500 hover:text-rose-600 dark:text-rose-400 font-bold hover:underline">
                             الرقم مغلق / لا يرد
                         </button>
